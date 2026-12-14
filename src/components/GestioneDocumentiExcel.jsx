@@ -138,10 +138,12 @@ function GestioneDocumentiExcel() {
 
     if (
       !nome.endsWith(".xlsx") &&
-      !nome.endsWith(".xls")
+      !nome.endsWith(".xls") &&
+      !nome.endsWith(".docx") &&
+      !nome.endsWith(".doc")
     ) {
       setError(
-        "È possibile caricare solamente file Excel (.xls o .xlsx)"
+        "È possibile caricare solamente file Excel e Word (.xls, .xlsx, .doc, .docx)"
       );
 
       return;
@@ -460,14 +462,6 @@ function GestioneDocumentiExcel() {
                   >
                     {labelTipoDocumento}
                   </Typography>
-
-                  <Typography
-                    variant="body2"
-                    color="text.secondary"
-                  >
-                    Documenti configurazione globali
-                    (Reclamo = 0)
-                  </Typography>
                 </Box>
 
 
@@ -476,7 +470,7 @@ function GestioneDocumentiExcel() {
                   <input
                     ref={fileInputRef}
                     type="file"
-                    accept=".xls,.xlsx"
+                    accept=".xls,.xlsx,.doc,.docx"
                     style={{ display: "none" }}
                     onChange={handleFileSelected}
                   />

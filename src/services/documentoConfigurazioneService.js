@@ -1,81 +1,47 @@
-import { API_URL } from "./api";
+import { apiRequest } from "./api";
 
-const BASE_URL = `${API_URL}/api/documenti-configurazione`;
+const ENDPOINT = "/api/documenti-configurazione";
 
-export async function getDocumentiConfigurazione(tipoDocumento) {
-  const response = await fetch(
-    `${BASE_URL}?reclamo=0&tipoDocumento=${encodeURIComponent(
-      tipoDocumento
-    )}`
-  );
+export async function getDocumentiConfigurazione(
+    tipoDocumento
+) {
 
-  if (!response.ok) {
-    throw new Error("Errore nel recupero dei documenti");
-  }
+    const params = new URLSearchParams({
+        reclamo: "0",
+        tipoDocumento
+    });
 
-  return response.json();
-}
-
-
-/*
- * Salva su MongoDB solamente i metadati
- * del file già caricato su Supabase.
- */
-export async function salvaDocumentoConfigurazione(documento) {
-  const response = await fetch(BASE_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(documento)
-  });
-
-  if (!response.ok) {
-    const text = await response.text();
-
-    throw new Error(
-      text || "Errore durante il salvataggio del documento"
+    return apiRequest(
+        `${ENDPOINT}?${params.toString()}`
     );
-  }
-
-  return response.json();
 }
 
+export async function salvaDocumentoConfigurazione(
+    documento
+) {
+
+    return apiRequest(ENDPOINT, {
+        method: "POST",
+        body: JSON.stringify(documento)
+    });
+}
 
 export async function aggiornaValiditaDocumento(
-  id,
-  valido
+    id,
+    valido
 ) {
-  const response = await fetch(`${BASE_URL}/${id}`, {
-    method: "PATCH",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      valido
-    })
-  });
 
-  if (!response.ok) {
-    throw new Error(
-      "Errore durante l'aggiornamento dello stato"
-    );
-  }
-
-  return response.json();
+    return apiRequest(`${ENDPOINT}/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ valido })
+    });
 }
 
+export async function eliminaDocumentoConfigurazione(
+    id
+) {
 
-export async function eliminaDocumentoConfigurazione(id) {
-  const response = await fetch(`${BASE_URL}/${id}`, {
-    method: "DELETE"
-  });
-
-  if (!response.ok) {
-    throw new Error(
-      "Errore durante l'eliminazione"
-    );
-  }
-
-  return response.json();
+    return apiRequest(`${ENDPOINT}/${id}`, {
+        method: "DELETE"
+    });
 }

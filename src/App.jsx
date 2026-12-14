@@ -43,6 +43,8 @@ export default function App() {
 
   const renderPage = () => {
     switch (activePage) {
+      case "ExcelTest":
+        return <ExcelTest/>;
       case "Mail":
         return <GestioneMail/>;
       case "configurazioneSistema":

@@ -56,6 +56,11 @@ export default function LeftDrawerMenu({ open, onClose, onNavigate }) {
           </ListItemButton>
         </ListItem>
         <ListItem disablePadding>
+          <ListItemButton onClick={() => onNavigate("ExcelTest")}>
+            <ListItemText primary="ExcelTest" />
+          </ListItemButton>
+        </ListItem>
+        <ListItem disablePadding>
           <ListItemButton onClick={() => onNavigate("Mail")}>
             <ListItemText primary="Test Mail" />
           </ListItemButton>

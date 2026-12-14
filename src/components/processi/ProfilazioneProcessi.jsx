@@ -66,7 +66,11 @@ function ProfilazioneDossier({row}) {
       </TabPanel>
 
       <TabPanel value={tabIndex} index={2}>
-        <Typography>Contenuto Profilazione Template</Typography>
+        <MostraLista
+          numReclamo={numReclamoPar}
+          nomeArray="profilazioneTemplate"
+          nomeQuery="reclamiTemplate"
+        />
       </TabPanel>
 
       <TabPanel value={tabIndex} index={3}>
