@@ -19,6 +19,12 @@ import { supabase } from "../../../services/supabaseClient";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
+const campiNascosti = new Set([
+    "_id",
+    "idControllo",
+    "NumReclamo"
+]);
+
 const MostraLista = ({ numReclamo, nomeArray, nomeQuery }) => {
 
   const {
@@ -110,6 +116,7 @@ const MostraLista = ({ numReclamo, nomeArray, nomeQuery }) => {
     ...new Set(
       listaCompleta.flatMap((item) =>
         Object.keys(item)
+          .filter(key => !campiNascosti.has(key))
       )
     )
   ];
